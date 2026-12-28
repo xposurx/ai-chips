@@ -1,53 +1,25 @@
 # CHIPS: Current Highlights, Insights and Plain-language Summaries
 
-A daily briefing on artificial intelligence. It finds the news, summarizes it in plain English with links to every source, teaches one idea a day, and shares everything through a website, a JSON API, an MCP server and RSS.
+CHIPS is a daily briefing on artificial intelligence. Each day it gathers the most important AI news, research and policy stories, and explains them in plain English. Every story links to the original sources, so you can check anything for yourself.
 
-## How it works
+## What you can do
 
-1. Each morning a GitHub Action reads about 30 news and research feeds and searches the web (GDELT and Hacker News, plus Tavily if you add a key).
-2. It groups reports of the same event, ranks them, and reads the top articles where the site's `robots.txt` allows it.
-3. An AI model writes the summaries. Each one is checked for structure and for copied passages. Source links come from the collector, never from the model.
-4. The briefing is saved in `data/editions/`, and the site is rebuilt and published on Cloudflare.
+- **Stay informed.** Read today's briefing: a headline, a one-sentence highlight and a short summary for each story. Filter by topic, from models and research to chips, policy, health and jobs.
+- **Learn as you go.** Turn on "Explain it simply" for easier wording. Each day has a short lesson on one AI idea, and the glossary defines the terms that appear in the news.
+- **Share.** Copy the whole briefing into an email or chat, share a single story, or follow the RSS feed in any feed reader.
+- **Search the archive.** Find past stories by words, topic or month.
+- **Use the data.** A free JSON API and an MCP server give structured access to every briefing, story, topic and glossary term. They work with AI assistants such as Claude, and with your own tools. No account or key is needed. Visit the API and MCP page on the site for the details.
 
-If anything fails, yesterday's briefing stays up and GitHub emails you.
+## How it's made
 
-## Put it online
+Each morning CHIPS collects stories from AI and technology news sites, research feeds and web searches. It groups reports of the same event and picks the most important ones. An AI model writes the summaries, and each one is checked against its sources before it is published.
 
-You need a free GitHub account and a free Cloudflare account. No credit card.
+AI writes the summaries, so they can contain mistakes. Open the original source before relying on a detail, especially for health, legal or financial decisions.
 
-1. **Push this folder to a public GitHub repository.** Actions are free for public repositories.
-2. **Create a Cloudflare API token.** In the Cloudflare dashboard, open *My Profile > API Tokens > Create Token*, start from the *Edit Cloudflare Workers* template, and add the permission *Account > Workers AI > Read*.
-3. **Open Workers & Pages once** in the dashboard. This picks your free `workers.dev` address and shows your Account ID.
-4. **Add two secrets** in the GitHub repository under *Settings > Secrets and variables > Actions*: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-5. **Run it.** Open *Actions > Daily briefing > Run workflow*. The last step prints your public address.
+## Links
 
-## Optional settings
-
-| Name | Kind | What it does |
-| --- | --- | --- |
-| `TAVILY_API_KEY` | secret | Adds a broader and steadier web search. Tavily has a free plan. |
-| `LLM_BASE_URL`, `LLM_MODEL` | variables | Use another AI service that supports the chat completions format. |
-| `LLM_API_KEY` | secret | Key for that service. |
-
-Without these, summaries use `@cf/openai/gpt-oss-120b` on Cloudflare Workers AI, inside its free daily allowance.
-
-## Work on it locally
-
-```
-npm install
-npm run dev        # http://localhost:8787
-npm test           # run "npm run build" first
-npm run collect    # makes today's briefing; needs the Cloudflare or LLM_ settings above
-```
-
-- Sources and searches: `collector/sources.mjs`
-- Topics: `collector/topics.mjs`
-- Writing style: the prompts in `collector/summarize.mjs`
-- Look and layout: `site/style.css` and `collector/build.mjs`
-- Update time: the `cron` line in `.github/workflows/daily.yml`
-
-## Free plan limits
-
-- Pages and data files: free, with no request limit.
-- API and MCP: 100,000 requests a day in total.
-- Workers AI: 10,000 "neurons" a day. A briefing is estimated to use under half.
+- Today's briefing and archive: the home page of the site
+- Lessons and glossary: `/learn/`
+- Search past stories: `/archive/`
+- API and MCP server: `/developers/`
+- RSS feed: `/feed.xml`
