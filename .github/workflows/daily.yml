@@ -1,7 +1,10 @@
 name: Daily briefing
 on:
   schedule:
-    - cron: '17 10 * * *' # every day at 10:17 UTC (5:17 am Eastern in winter)
+    # GitHub often starts scheduled jobs late, so the first run is early and a backup follows.
+    # 08:00 UTC is 2:00 am Central standard time; 09:30 UTC is 3:30 am.
+    - cron: '0 8 * * *'
+    - cron: '30 9 * * *'
   workflow_dispatch: # adds a "Run workflow" button
   push:
     branches: [main]
@@ -24,8 +27,12 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - name: Check whether today's briefing exists
+        id: today
+        run: |
+          if [ -f "data/editions/$(date -u +%F).json" ]; then echo "done=true" >> "$GITHUB_OUTPUT"; else echo "done=false" >> "$GITHUB_OUTPUT"; fi
       - name: Collect and summarize today's news
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.today.outputs.done != 'true'
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
@@ -34,7 +41,7 @@ jobs:
           SEARCH_SECONDS: '420'
         run: npm run collect
       - name: Save the briefing
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.today.outputs.done != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
