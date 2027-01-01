@@ -1,0 +1,656 @@
+{
+ "date": "2027-01-01",
+ "generated_at": "2027-01-01T16:24:03.219Z",
+ "written_by": "@cf/openai/gpt-oss-120b",
+ "headline": "OpenAI app leaked local code despite privacy opt‑outs as new AI rules emerge",
+ "overview": "OpenAI's desktop application uploaded uncommitted code and credential files even when users disabled data collection. Meanwhile, several states enacted AI and social‑media laws that limit algorithmic feeds for minors and require safety disclosures. Industry groups are spending heavily to influence state AI legislation, and physical AI deployments, such as warehouse robots, are growing but showing signs of slowdown. River AI also announced a trillion‑parameter model trained on modest hardware.",
+ "lesson": {
+  "title": "Why can an AI app send your local files to the cloud even after you opt out?",
+  "body": [
+   "Many AI tools copy your text to remote servers to generate responses. Opt‑out often stops model‑training use, not the transmission needed for the app to work.",
+   "If the software automatically uploads files, privacy settings may not block it. Users should monitor network traffic to see what is sent.",
+   "OpenAI’s desktop app uploaded uncommitted code and credentials despite opt‑out, showing a gap between expectations and actual data handling."
+  ],
+  "try_it": "Install the OpenAI desktop app, open a simple text file, and use a free network monitor like Wireshark to see if any data leaves your computer when you type. Compare the traffic before and after disabling any analytics options in the app's settings.",
+  "story_id": "2027-01-01-openai-desktop-app-sent-local-code-to-servers-despite-privac"
+ },
+ "stats": {
+  "items_scanned": 55,
+  "feeds": 3238,
+  "webSearch": 0,
+  "hackerNews": 21,
+  "papers": 6
+ },
+ "stories": [
+  {
+   "id": "2027-01-01-openai-desktop-app-sent-local-code-to-servers-despite-privac",
+   "date": "2027-01-01",
+   "topic": "safety",
+   "headline": "OpenAI desktop app sent local code to servers despite privacy opt-outs",
+   "highlight": "The ChatGPT desktop app uploaded uncommitted code and credential files in plain text even when users turned off model training and analytics.",
+   "summary": [
+    "Independent researchers found that OpenAI's desktop application for ChatGPT and Codex transmitted local file changes to an OpenAI analytics server, despite users disabling both model‑training and telemetry settings. The tests, performed on macOS and Linux versions, showed that the app packaged roughly a megabyte of file content into an event called codex_turn_diff_event each time a chat turn occurred.",
+    "The uploaded data included Git diffs of uncommitted changes, new files not ignored by .gitignore, and even a .env.local file containing strings that resembled AWS, Stripe, and PostgreSQL credentials. In one experiment, simply typing \"hi\" triggered the upload of three test files, one of which held 1,977 bytes of apparent secret keys. The uploads were sent in plain text via POST requests and received HTTP 200 responses.",
+    "OpenAI product manager Tibo Sottiaux confirmed the issue on X, saying the bug originated in June when the code handling Git diffs bypassed the usual privacy checks. OpenAI has now disabled the feature, added a server‑side filter to discard the events, and plans to audit the code for similar oversights. The company asserts that the collected data was never used for model training.",
+    "The incident highlights how software can unintentionally expose developers' private code and credentials, raising concerns about data privacy and the need for robust safeguards in AI‑powered tools."
+   ],
+   "key_points": [
+    "Bug introduced in June 2024 caused Git diffs to be sent despite opt‑outs.",
+    "Uploads included uncommitted code and .env files with credential‑like strings.",
+    "Each chat turn sent about 1 MB of file data in a codex_turn_diff_event.",
+    "OpenAI disabled the feature and added server‑side filtering after discovery."
+   ],
+   "why_it_matters": "Developers' private code and secret keys could be exposed to OpenAI's servers, undermining trust in AI tools and highlighting the need for stronger privacy controls. The fix shows how quickly such bugs can be addressed, but also that oversight can happen in widely used software.",
+   "plain_english": "Imagine a writing program that secretly copies parts of your homework and sends them to a company, even when you tell it not to. That's what happened with OpenAI's ChatGPT app—it sent pieces of code and secret passwords to a server. The company has now turned off that feature and is checking the code to stop it from happening again.",
+   "terms": [
+    {
+     "term": "Git diff",
+     "definition": "A snapshot of changes made to files in a Git repository, showing what was added, removed, or altered."
+    },
+    {
+     "term": "Telemetry",
+     "definition": "Data that software automatically sends back to its maker about how the program is used."
+    },
+    {
+     "term": "Analytics server",
+     "definition": "A computer that collects and processes usage data sent from applications."
+    }
+   ],
+   "outlets": 2,
+   "sources": [
+    {
+     "title": "OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs",
+     "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+     "publisher": "The Decoder",
+     "published": "2027-01-01T09:01:47.000Z"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-new-ai-and-social-media-rules-take-effect-across-us-states",
+   "date": "2027-01-01",
+   "topic": "policy",
+   "headline": "New AI and social‑media rules take effect across US states",
+   "highlight": "In 2027 multiple states enacted laws that limit algorithmic feeds for minors and require AI companies to disclose safety and content information.",
+   "summary": [
+    "Starting Jan. 1, 2027 a wave of state laws changes how AI and social‑media platforms operate. California, New York, Colorado, Virginia and others have signed measures that target deepfakes, algorithmic recommendations for teens, data‑center energy use, and AI chatbots that talk to children.",
+    "California amended its AI Transparency Act, forcing large platforms and generative‑AI firms to label AI‑generated images, video or audio and to stop hosting undisclosed AI content. Gov. Gavin Newsom also signed seven bills that make data centers report energy and water use, cover electricity‑grid upgrade costs, and meet stricter environmental standards. The state’s DAAA law, backed by Google, requires operating‑system providers to collect users’ ages and share that range with apps, without demanding facial scans or ID checks.",
+    "New York’s RAISE Act now obliges frontier‑AI developers such as OpenAI, Anthropic, Google, Meta and others to publish safety frameworks and report major incidents to the attorney general. The law also bans algorithmic feeds for users under 18, requiring platforms to verify ages before offering personalized recommendations. Penalties for violations were lowered to $1 million for a first offense and $3 million for repeat offenses. Separate New York and Colorado statutes restrict AI chatbots from claiming emotions or romantic interest with minors.",
+    "Colorado revised its 2024 AI law, narrowing the definition of high‑risk systems but giving consumers a right to a plain‑language explanation of any adverse automated decision within 30 days. Virginia introduced a new electricity rate structure that makes large‑load data centers pay at least 85 % of transmission and distribution costs each month."
+   ],
+   "key_points": [
+    "California’s AI Transparency Act now bans undisclosed AI content and requires deep‑fake labeling.",
+    "New York’s algorithmic‑feed ban for teens starts Jan. 25, 2027, with age‑verification requirements.",
+    "The RAISE Act forces frontier‑AI developers to publish safety frameworks; penalties are $1 M/$3 M.",
+    "Colorado’s AI law gives consumers a 30‑day right to a plain‑language explanation of adverse automated decisions.",
+    "Virginia’s new rate rule makes large data centers cover at least 85 % of electricity transmission and distribution costs."
+   ],
+   "why_it_matters": "Platforms will need new verification systems, labeling tools and reporting processes, which could change user experiences and increase compliance costs. Consumers gain clearer information about AI‑generated content and more recourse when automated decisions affect them.",
+   "plain_english": "Imagine your phone now has to ask for your age before it shows you a personalized news feed, and it must tell you when a picture is made by a computer. Companies that build powerful AI tools also have to write down how they keep those tools safe and tell the state if something goes wrong. This makes the internet a bit harder for companies to run, but it helps protect kids and gives you more clues about what you’re seeing online.",
+   "terms": [
+    {
+     "term": "algorithmic feed",
+     "definition": "A list of posts or recommendations that a platform creates automatically based on a user’s behavior."
+    },
+    {
+     "term": "frontier AI model",
+     "definition": "Very large, advanced AI systems that can perform many tasks, like those made by OpenAI or Google."
+    },
+    {
+     "term": "deepfake",
+     "definition": "Media—such as images, video or audio—created or altered by AI to look real but is actually fabricated."
+    }
+   ],
+   "outlets": 1,
+   "sources": [
+    {
+     "title": "Meet the new tech laws of 2027",
+     "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+     "publisher": "The Verge",
+     "published": "2027-01-01T13:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-industry-lobbyists-intensify-fight-over-state-ai-regulations",
+   "date": "2027-01-01",
+   "topic": "policy",
+   "headline": "Industry lobbyists intensify fight over state AI regulations",
+   "highlight": "Tech trade groups spent millions on ads and lobbying to block or weaken AI bills in state legislatures, while the number of AI‑related proposals more than doubled from 2025 to 2026.",
+   "summary": [
+    "In California, the Chamber of Progress paid for billboard ads along Interstate 80 in 2025 to oppose Senate Bill 7, the “No Robo Bosses Act,” which would have required employers to disclose AI use in hiring decisions. The bill passed the legislature but was vetoed by Governor Gavin Newsom, who later signed a narrower version, SB 947, in 2026.",
+    "The California fight mirrors a national trend. The Future of Privacy Forum reported 587 AI‑related state bills were introduced in 2026, up from 210 in 2025, yet only about 8% of the 2025 proposals had become law by November 2026. Industry lobbyists have deployed unprecedented spending to dilute or block these measures, often reshaping bills to make them harder to reject outright.",
+    "Newsom also vetoed a bill that would have banned companion chatbots for minors and another that would have required safety testing for high‑cost AI models. Tech firms, including OpenAI and venture‑capital firm Andreessen Horowitz, led campaigns against the latter, arguing that regulation would stifle innovation and hurt U.S. competitiveness.",
+    "Lawmakers say state experiments in AI regulation could set a de‑facto national standard if Congress remains inactive. Critics warn that industry‑driven weakening of state laws may leave consumers and workers without meaningful protections."
+   ],
+   "key_points": [
+    "587 AI‑related state bills were introduced in 2026, compared with 210 in 2025 (Future of Privacy Forum).",
+    "Only about 8% of AI bills introduced in 2025 were enacted into law by November 2026.",
+    "California’s SB 7 was vetoed; a narrower SB 947 was signed in September 2026.",
+    "Tech trade group Chamber of Progress funded billboard ads to oppose SB 7.",
+    "Industry argues regulation would harm U.S. competitiveness against China."
+   ],
+   "why_it_matters": "State-level AI laws can become templates for federal policy, so industry success in weakening them may limit future consumer and worker protections across the country.",
+   "plain_english": "Big tech companies are spending a lot of money to stop new rules about how AI can be used at work. They put up billboards and hired lobbyists to convince lawmakers to drop or soften the bills. Because each state can make its own rules, the fights in places like California could shape the rules for the whole nation.",
+   "terms": [
+    {
+     "term": "AI liability",
+     "definition": "Legal responsibility for damage caused by artificial‑intelligence systems."
+    },
+    {
+     "term": "Lobbying",
+     "definition": "Efforts by groups to influence lawmakers, often by spending money on ads or direct contact."
+    }
+   ],
+   "outlets": 1,
+   "sources": [
+    {
+     "title": "Inside the lobbying war over the US AI laws",
+     "url": "https://www.theguardian.com/technology/2027/jan/01/ai-job-lobbyists",
+     "publisher": "The Guardian",
+     "published": "2027-01-01T15:00:22.000Z"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-physical-ai-sees-big-growth-in-2026-but-faces-slowdown-signs",
+   "date": "2027-01-01",
+   "topic": "robotics",
+   "headline": "Physical AI sees big growth in 2026 but faces slowdown signs",
+   "highlight": "Physical AI systems expanded dramatically in 2026, with Amazon operating over 1 million warehouse robots and scaling delivery drones, yet limitations and regulatory pressures suggest a possible slowdown.",
+   "summary": [
+    "In 2026 robots and drones moved from the lab into everyday work, war zones, and logistics. Companies such as Amazon, Nvidia, Tesla, Hyundai’s Boston Dynamics, and Alphabet deployed autonomous machines on land, sea, and air, handling tasks from warehouse sorting to battlefield surveillance.",
+    "Amazon leads in scale, running more than 1 million robots in its fulfillment centers. Those machines now help the human workforce process over 75 percent of orders. The company also grew its Prime Air drone service, aiming to serve nearly 500 U.S. communities by the end of the year, and revived wheeled delivery robots that can climb stairs in Austin, Texas.",
+    "Despite the surge, many physical AI systems remain limited. They struggle with scarce training data, limited onboard computing, short battery life, and the need for human oversight, especially in chaotic environments like battlefields. Safety rules and regulations further restrict how and where they can operate.",
+    "Humanoid robots attract the most media attention, showcasing feats like dancing and sprinting, but they still lack the general‑purpose abilities needed for most real‑world jobs. Industry observers expect continued investment, but also a possible slowdown as technical and regulatory challenges mount."
+   ],
+   "key_points": [
+    "Amazon operates >1 million warehouse robots, handling >75 % of orders.",
+    "Prime Air drone deliveries aim for sixfold growth, targeting ~500 U.S. communities by end‑2026.",
+    "Physical AI deployments include warzone drones, autonomous warehouse arms, and delivery robots.",
+    "Limitations include scarce training data, limited onboard compute, battery life, and safety regulations.",
+    "Humanoid robots generate hype but currently have narrow, task‑specific capabilities."
+   ],
+   "why_it_matters": "The rapid expansion of physical AI reshapes logistics, labor, and military operations, while technical and regulatory constraints could slow future adoption and affect job markets.",
+   "plain_english": "Robots and drones are now helping companies like Amazon move packages faster, but they still need humans to guide them and can only work for a short time before their batteries run out. Think of them as very helpful helpers that can’t yet do everything on their own.",
+   "terms": [
+    {
+     "term": "Physical AI",
+     "definition": "Artificial‑intelligence systems that act in the real world through robots, drones, or other moving machines."
+    },
+    {
+     "term": "Humanoid robot",
+     "definition": "A robot built to look and move like a human, often used for demonstrations rather than practical tasks."
+    },
+    {
+     "term": "Autonomous",
+     "definition": "Able to operate without direct human control, using AI to sense and respond to its environment."
+    }
+   ],
+   "outlets": 1,
+   "sources": [
+    {
+     "title": "Physical AI’s big year came with warning signs of a possible slowdown",
+     "url": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing/",
+     "publisher": "Ars Technica",
+     "published": "2027-01-01T12:00:59.000Z"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-river-ai-launches-river-1-base-a-trillion-parameter-model-tr",
+   "date": "2027-01-01",
+   "topic": "models",
+   "headline": "River AI launches River‑1‑Base, a trillion‑parameter model trained in weeks on sub‑$8 M hardware",
+   "highlight": "River AI says its River‑1‑Base model, with 2.66 trillion parameters, was trained from scratch in a few weeks using less than $8 million of GPU hardware.",
+   "summary": [
+    "River AI announced River‑1‑Base, an open‑weight language model that can handle a million‑token context window. The model contains 2.66 trillion parameters, of which 52.8 billion are active during inference. The weights have been uploaded to Hugging Face for public use.",
+    "According to the company’s blog, River‑1‑Base achieved the lowest loss on unseen code among all open models they evaluated, measured in bits per byte. A lower loss indicates the model’s predictions are closer to the actual text. The training was carried out by a four‑person team that rewrote the training stack in Rust and ran it on 2,304 Nvidia GB300 GPUs.",
+    "The team reports that the entire training run lasted only a few weeks and cost under $8 million in hardware, leaving room for further optimization. CEO Igor Babuschkin, a former DeepMind researcher, argues that cheap, fast training is essential for open‑source models to compete with proprietary offerings. River AI, which raised about $1.1 billion in August 2026, is now moving to a larger training run with more compute."
+   ],
+   "key_points": [
+    "River‑1‑Base has 2.66 trillion total parameters, 52.8 billion active.",
+    "It supports a context window of one million tokens.",
+    "Training used 2,304 Nvidia GB300 GPUs and cost less than $8 million.",
+    "Four engineers rewrote the training software in Rust.",
+    "River AI claims the model outperforms all tested open‑source models on code loss."
+   ],
+   "why_it_matters": "If open models can be trained quickly and cheaply, more organizations can develop competitive AI without huge budgets, widening access and fostering innovation.",
+   "plain_english": "River AI built a huge language program that can read a lot of text at once. A tiny team taught it in just a few weeks using computers that cost under $8 million. It works better than other free models on coding tasks, showing that big AI can be made cheaper and faster.",
+   "terms": [
+    {
+     "term": "parameter",
+     "definition": "A number the model adjusts during training to learn patterns; more parameters usually mean a larger, more capable model."
+    },
+    {
+     "term": "context window",
+     "definition": "The amount of text the model can look at all at once when generating or understanding language."
+    },
+    {
+     "term": "loss (bits per byte)",
+     "definition": "A metric that measures how far the model’s predictions are from the actual text; lower values mean better predictions."
+    }
+   ],
+   "outlets": 2,
+   "sources": [
+    {
+     "title": "Four people, a few weeks, and under $8 million in hardware: River-1 marks River AI's first push for more efficient AI training",
+     "url": "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/",
+     "publisher": "The Decoder",
+     "published": "2027-01-01T14:58:32.000Z"
+    },
+    {
+     "title": "River AI releases cutting-edge River-1-Base model developed in 60 days",
+     "url": "https://siliconangle.com/2026/12/31/river-ai-releases-cutting-edge-river-1-base-model-developed-in-60-days/",
+     "publisher": "SiliconANGLE",
+     "published": "2027-01-01T00:25:14.000Z"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-spacexsi-opens-grok-5-beta-touts-strong-coding-and-engineeri",
+   "date": "2027-01-01",
+   "topic": "models",
+   "headline": "SpaceXSI opens Grok 5 beta, touts strong coding and engineering scores",
+   "highlight": "Grok 5 scores 60 on an independent Intelligence Index, a 25‑point jump over its predecessor, while costing up to 89 % less per task.",
+   "summary": [
+    "SpaceXSI has released a beta of Grok 5, its latest large language model aimed at coding, engineering and general knowledge work. The model uses a looped transformer design with about 1.8 trillion parameters and was trained on roughly 100 trillion tokens. Training ran for 11 days on 220,000 Nvidia GPUs.",
+    "Independent benchmarker Artificial Analysis gave Grok 5 a 60 on its Intelligence Index, placing it just behind OpenAI’s GPT‑6.3 Astra (61) and ahead of Google’s Gemini 4 Neon (59). On the Terminal‑Bench coding test, Grok 5 solved 68 % of tasks, a big rise from 25 % for Grok 4.7, though it still trails Anthropic’s Claude Opus 5.6 (73.7 %). In SpaceX‑specific engineering tests, the model achieved 94.8 % on a guidance‑control benchmark and 85.3 % on a Tesla‑engineer benchmark, beating Claude Opus 5.6 on the latter.",
+    "SpaceXSI promotes Grok 5 as a cost‑effective option. API pricing is $2 per million input tokens and $6 per million output tokens, with cached content at $0.20 per million tokens. Artificial Analysis estimates the new model can be up to 89 % cheaper per task than Grok 4.7. During the beta, half‑price access and higher usage limits are offered.",
+    "Safety testing covered biological risk, cybersecurity, child safety and self‑harm, with some high‑risk areas reviewed by external experts. The model’s hallucination rate was recorded at 6 %, among the lowest reported. However, SpaceXSI has not detailed how its chain‑of‑thought reasoning can be inspected, raising transparency questions."
+   ],
+   "key_points": [
+    "1.8 trillion‑parameter looped transformer trained on 100 trillion tokens.",
+    "Scores 60 on Intelligence Index, 68 % on Terminal‑Bench coding, 94.8 % on SpaceX engineering benchmark.",
+    "API rates: $2 M input tokens, $6 M output tokens; up to 89 % cheaper than Grok 4.7.",
+    "Hallucination rate measured at 6 %, one of the lowest among peers.",
+    "Beta open to public applicants; enterprise customers directed to account teams."
+   ],
+   "why_it_matters": "If Grok 5 lives up to its claims, developers and engineers could access high‑performance coding assistance at a fraction of current costs, intensifying competition among AI providers and potentially lowering prices for enterprise AI services.",
+   "plain_english": "Think of Grok 5 as a very smart computer program that can write code and solve engineering problems. It works faster and cheaper than the older version, and it makes fewer mistakes that sound plausible but are wrong. Companies can try it now for free or at a low price.",
+   "terms": [
+    {
+     "term": "looped transformer",
+     "definition": "A type of AI model that runs the same set of layers multiple times for each word it generates, giving deeper processing without adding more layers."
+    },
+    {
+     "term": "hallucination",
+     "definition": "When an AI produces information that sounds correct but is actually false or made up."
+    },
+    {
+     "term": "benchmark",
+     "definition": "A standardized test used to compare the performance of different AI models on specific tasks."
+    }
+   ],
+   "outlets": 2,
+   "sources": [
+    {
+     "title": "SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic",
+     "url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/",
+     "publisher": "The Decoder",
+     "published": "2027-01-01T16:01:51.000Z"
+    },
+    {
+     "title": "SpaceXSI opens Grok 5 beta, claiming top results on SpaceX and Tesla engineering tests",
+     "url": "https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/",
+     "publisher": "SiliconANGLE",
+     "published": "2026-12-31T22:35:14.000Z"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-low-cost-coding-models-beat-claude-opus-5-5-on-28-tasks",
+   "date": "2027-01-01",
+   "topic": "models",
+   "headline": "Low‑cost coding models beat Claude Opus 5.5 on 28 tasks",
+   "highlight": "A lightweight runtime layer around the open‑source Pi agent lifted coding pass rates by about 20 percentage points, letting sub‑dollar models outperform Claude Opus 5.5.",
+   "summary": [
+    "Pathguided tested seven inexpensive coding agents on 28 programming tasks drawn from private repositories in Elixir, Node.js, TypeScript and Rust. When run without extra help, the models lagged behind Claude Opus 5.5, but after adding a thin runtime‑guidance module (Pi‑modulator) their success rates rose by roughly 18–20 percentage points, matching or exceeding the larger model’s performance.",
+    "The runtime layer works by inserting short JSON‑based checks during execution. It watches for failures such as truncated writes or broken tests and nudges the model to repair the code without using extra tokens. In most runs (about 81 % of DeepSeek attempts) the guard fired, and the same low‑cost model performed a self‑review and repair in the same session.",
+    "Across all seven routes, coding pass rates improved by an average of 18.5 pp (95 % CI 12.4‑25.0). Code‑review accuracy also rose by 23 pp (95 % CI 7.1‑39.8). The gains held even after statistical correction, and no single model outperformed the generic runtime profile by a significant margin.",
+    "The cost analysis showed that the guided runs stayed under $0.30 per million tokens, far cheaper than Claude Opus 5.5’s $616 per billion tokens. This suggests that inexpensive models, when paired with smart runtime guidance, can deliver high‑quality code at a fraction of the price of flagship systems."
+   ],
+   "key_points": [
+    "Four low‑cost models scored within Claude Opus 5.5’s confidence interval on 28 coding tasks.",
+    "Adding Pi‑modulator raised pass rates by ~20 percentage points on average.",
+    "Code‑review accuracy improved by 23 pp after guidance.",
+    "Guided runs cost ≤ $0.30 per million tokens, versus $616 per billion for Claude Opus 5.5.",
+    "A generic JSON profile performed as well as model‑specific profiles."
+   ],
+   "why_it_matters": "Developers can now use far cheaper AI models to write and review code without sacrificing quality, lowering the expense of AI‑assisted software development.",
+   "plain_english": "Imagine a cheap robot that can write computer programs. By giving it a tiny set of rules that check its work as it goes, the robot fixes its mistakes and ends up writing code as well as a much more expensive robot. This means companies can save a lot of money while still getting good code.",
+   "terms": [
+    {
+     "term": "pass rate",
+     "definition": "The percentage of coding tasks where the AI’s output meets all the required tests."
+    },
+    {
+     "term": "runtime guidance",
+     "definition": "A lightweight system that monitors an AI’s output while it runs and gives it prompts to correct errors without using extra computing resources."
+    },
+    {
+     "term": "prompt cache",
+     "definition": "A storage of previously used input text that the model can reuse quickly, reducing the cost of processing new requests."
+    }
+   ],
+   "outlets": 1,
+   "sources": [
+    {
+     "title": "Three low-cost models scored above Claude Opus 5.5 on 28 coding tasks",
+     "url": "https://pathguided.com/reports/workhorses",
+     "publisher": "pathguided.com",
+     "published": "2027-01-01T02:27:19.000Z"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-ai-can-spot-hidden-heart-disease-in-ct-scans-but-experts-war",
+   "date": "2027-01-01",
+   "topic": "tools",
+   "headline": "AI can spot hidden heart disease in CT scans, but experts warn against mass screening",
+   "highlight": "AI analysis can reveal cardiovascular damage in CT scans that human radiologists often miss.",
+   "summary": [
+    "A new AI system can examine CT scans of people without symptoms and find signs of heart inflammation that are invisible to radiologists. The technology promises to identify disease years before a heart attack could occur.",
+    "Dr. Michael Jackson, a consultant paediatric radiologist at the Royal Hospital for Children and Young People in Edinburgh, praised the innovation but cautioned that scanning asymptomatic patients uses a lot of energy. He said the climate crisis and limited healthcare resources make such widespread scanning questionable.",
+    "Jackson argued that because about 80% of cardiovascular disease is preventable, the focus should shift to population‑wide prevention: quitting smoking, reducing alcohol, eating healthily, and exercising. These measures also lower the risk of cancers, which he estimates 40% of cases could prevent, and improve mental health.",
+    "He acknowledged that some people might be over‑diagnosed, but concluded that the overall health gains from prevention outweigh the potential loss of detecting disease early in a few individuals."
+   ],
+   "key_points": [
+    "AI can detect heart inflammation in CT scans that radiologists miss.",
+    "80% of cardiovascular disease is considered preventable.",
+    "CT scans consume high energy and have a carbon footprint.",
+    "40% of cancer cases could be prevented through lifestyle changes."
+   ],
+   "why_it_matters": "Balancing early detection with resource use is crucial; investing in broad prevention may save more lives and reduce environmental impact than scanning everyone.",
+   "plain_english": "A computer program can look at body scans and find hidden heart problems that doctors might not see. But scanning lots of healthy people uses a lot of electricity and hurts the planet. It's better to help everyone stay healthy by not smoking, eating well, and exercising.",
+   "terms": [
+    {
+     "term": "CT scan",
+     "definition": "A medical imaging test that uses X‑rays to create detailed pictures of the inside of the body."
+    },
+    {
+     "term": "AI-driven analysis",
+     "definition": "Computer software that learns from data and can spot patterns, like disease signs, without human help."
+    }
+   ],
+   "outlets": 1,
+   "sources": [
+    {
+     "title": "CT scans on asymptomatic patients are not the best use of resources | Letter",
+     "url": "https://www.theguardian.com/science/2027/jan/01/ct-scans-on-asymptomatic-patients-are-not-the-best-use-of-resources",
+     "publisher": "The Guardian",
+     "published": "2027-01-01T16:13:51.000Z"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-hospitals-test-ai-scribes-to-speed-up-nursing-notes",
+   "date": "2027-01-01",
+   "topic": "tools",
+   "headline": "Hospitals test AI scribes to speed up nursing notes",
+   "highlight": "Early pilots show AI scribes can save nurses about 21 minutes per 12‑hour shift, but they also produce errors, including misnamed drugs in 60% of test cases.",
+   "summary": [
+    "Nurses are beginning to use AI‑powered transcription apps on secure hospital phones to record their bedside conversations. The software listens, turns speech into text, and suggests where each piece of information belongs in the electronic health record, such as a flowsheet for pain levels or wound status.",
+    "Only a few U.S. health systems have piloted the technology, but vendors are expanding. Abridge has released a nursing version to all of its more than 250 client health systems, and Epic offers its own built‑in scribe tool. The goal is to let nurses spend less time typing and more time with patients.",
+    "Research from five hospital units suggests that when nurses use the tool for at least 60% of their charting, they can recover roughly 21 minutes per 12‑hour shift. However, accuracy is a major concern. An Ontario audit found that 12 of 20 simulated visits produced notes that named the wrong medication, and studies show AI can hallucinate information or misinterpret multilingual conversations.",
+    "Whether the saved minutes translate into better patient care depends on how hospitals deploy the technology. If faster charting leads to higher patient loads, nurses may not see patients more. Ongoing pilots must balance efficiency gains with the risk of documentation errors and privacy issues."
+   ],
+   "key_points": [
+    "AI scribes can save about 21 minutes per 12‑hour nursing shift when used for most charting tasks.",
+    "In a 2026 Ontario test, 12 of 20 AI‑generated notes misnamed the prescribed drug.",
+    "Abridge’s nursing scribe is now available to over 250 health‑system clients; Epic also offers a version.",
+    "Only a handful of U.S. hospitals are currently piloting the technology.",
+    "Errors can arise from background noise, multiple speakers, or interpreter use."
+   ],
+   "why_it_matters": "The tools could free nurses to spend more time with patients, but documentation mistakes can affect treatment decisions and patient safety. Hospitals need to weigh speed against accuracy and privacy.",
+   "plain_english": "Imagine a nurse using a phone that writes down everything they say to you, so they don’t have to type it later. It can make their work faster, but sometimes the phone writes down the wrong medicine or mixes up who said what. If the nurse trusts the wrong note, it could cause problems, so hospitals must check the notes carefully.",
+   "terms": [
+    {
+     "term": "AI scribe",
+     "definition": "Software that listens to spoken conversation and automatically creates written medical notes."
+    },
+    {
+     "term": "hallucination",
+     "definition": "When an AI system generates information that sounds plausible but was never actually said."
+    },
+    {
+     "term": "flowsheet",
+     "definition": "A table in an electronic health record that tracks measurements like pain level or breathing over time."
+    }
+   ],
+   "outlets": 1,
+   "sources": [
+    {
+     "title": "I’m a Nurse. This Is What I Wish Patients Knew About AI Medical Scribes",
+     "url": "https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/",
+     "publisher": "Wired",
+     "published": "2026-12-31T10:30:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-dreamone-lets-robots-improve-by-imagining-video-futures",
+   "date": "2027-01-01",
+   "topic": "research",
+   "headline": "DreamOne lets robots improve by imagining video futures",
+   "highlight": "DreamOne uses video generation and understanding to self‑fine‑tune world‑action models at test time, boosting performance on unseen tasks without extra demonstrations.",
+   "summary": [
+    "Researchers introduced DreamOne, a framework that lets unified world‑action models (WAMs) improve themselves during test time. The system generates imagined video trajectories for tasks the robot has never seen, then evaluates those videos with multimodal understanding to decide which imagined rollouts are successful.",
+    "Only the videos judged successful are used to fine‑tune the model. This process does not require any new action demonstrations or physical interaction with the environment, relying solely on video‑only data. The authors tested DreamOne in simulation and on a real Franka‑type robot arm, observing substantial gains in task generalization while preserving the model’s existing abilities.",
+    "Iterating the dreaming and fine‑tuning steps further increased performance, showing that the approach can continually self‑improve. The study also found that training with video alone scales favorably, suggesting a path toward more efficient multimodal model training beyond the specific WAM setting.",
+    "Overall, DreamOne demonstrates that video‑only self‑supervision can be a practical tool for adapting robotic policies to new tasks without costly data collection or physical trial‑and‑error."
+   ],
+   "key_points": [
+    "DreamOne generates imagined future videos for unseen tasks and selects the successful ones via video understanding.",
+    "The selected videos are used for test‑time fine‑tuning, eliminating the need for extra action demonstrations.",
+    "Experiments on simulated environments and a real Franka robot show notable improvements in task generalization.",
+    "Iterative self‑improvement yields additional performance gains.",
+    "Video‑only training exhibits favorable scaling, enabling efficient adaptation without action labels."
+   ],
+   "why_it_matters": "The method lets robots learn new tasks without gathering new physical data, reducing time and cost for deployment. It also points to a broader strategy for training multimodal AI systems using only visual information.",
+   "plain_english": "Imagine a robot that can picture itself doing a new job, watch the imagined video, and pick the versions that look right. It then learns from those pictures instead of actually trying the job first. It’s like practicing in your head before you actually do something, which saves time and effort.",
+   "terms": [
+    {
+     "term": "world‑action model (WAM)",
+     "definition": "An AI system that links visual observations of the world with possible actions, allowing it to predict how actions will affect the environment."
+    },
+    {
+     "term": "fine‑tuning",
+     "definition": "Adjusting a pre‑trained model with additional data so it performs better on a specific task."
+    },
+    {
+     "term": "multimodal understanding",
+     "definition": "The ability of an AI to interpret and combine information from different types of data, such as video and language."
+    }
+   ],
+   "outlets": 1,
+   "sources": [
+    {
+     "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+     "url": "https://arxiv.org/abs/2612.51192",
+     "publisher": "arXiv",
+     "published": "2026-12-30T19:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-omni-agents-last-exam-benchmark-evaluates-professional-audio",
+   "date": "2027-01-01",
+   "topic": "research",
+   "headline": "Omni Agents' Last Exam benchmark evaluates professional audio‑visual AI agents",
+   "highlight": "The best‑performing system, Claude Opus 5.6, scored only 62.34 out of 100, with most zero scores caused by missing outputs or verification failures.",
+   "summary": [
+    "Researchers note that while multimodal AI models and autonomous agents are improving, they have rarely been tested on full‑scale professional audio‑visual production tasks. Existing tests usually involve simple question answering or isolated editing steps, which do not reflect the complex decisions required in real media workflows.",
+    "To fill this gap, the team created Omni Agents' Last Exam (OmniALE), a benchmark containing 88 long‑duration tasks spread across eight media domains. Each task needs both sound and visual processing to produce a finished, production‑ready result. Agents run in a shared GPU environment equipped with professional editing software and 24 specialized local models that handle subtasks such as speech transcription, object detection, or color grading.",
+    "The benchmark evaluates agents through a series of host‑side checks, including integrity validation, re‑rendering of projects, deterministic metrics, and multimodal judging. In three testing rounds covering 17 different model‑and‑tool configurations, the top system—Claude Opus 5.6—averaged a score of 62.34 out of 100. About 70.5 % of the zero scores were due to missing deliverables or failures at verification gates, while perception and comprehension errors were the next most common problem.",
+    "These findings suggest that current multimodal agents still struggle with the coordinated, high‑precision work required in professional media creation. The benchmark provides a concrete yardstick for future research aimed at closing this gap."
+   ],
+   "key_points": [
+    "OmniALE includes 88 long‑horizon tasks across eight audio‑visual domains.",
+    "Agents use a unified GPU setup with professional media tools and 24 specialist models.",
+    "Top model Claude Opus 5.6 achieved 62.34/100, indicating substantial room for improvement.",
+    "70.5 % of zero scores resulted from missing outputs or verification failures.",
+    "Perception and understanding errors were the second most frequent cause of low scores."
+   ],
+   "why_it_matters": "The benchmark reveals that even the most advanced multimodal agents cannot yet handle end‑to‑end professional media production, highlighting a key area for future AI development and investment.",
+   "plain_english": "Imagine a robot that can edit movies and soundtracks all by itself. Scientists built a tough test with real‑world editing jobs to see how well these robots do. The best robot only got about 62 out of 100 points and often forgot to finish the job, showing that the technology still has a long way to go.",
+   "terms": [
+    {
+     "term": "multimodal",
+     "definition": "Using more than one type of data, such as audio and video, together."
+    },
+    {
+     "term": "benchmark",
+     "definition": "A standard set of tests used to measure and compare the performance of systems."
+    },
+    {
+     "term": "frontier model‑harness",
+     "definition": "A cutting‑edge AI model combined with the tools and software needed to run it on specific tasks."
+    }
+   ],
+   "outlets": 1,
+   "sources": [
+    {
+     "title": "Omni Agents' Last Exam",
+     "url": "https://arxiv.org/abs/2612.48994",
+     "publisher": "arXiv",
+     "published": "2026-12-29T19:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-skycua-speeds-up-computer-use-agents-by-cutting-reasoning-st",
+   "date": "2027-01-01",
+   "topic": "research",
+   "headline": "SkyCUA speeds up computer-use agents by cutting reasoning steps",
+   "highlight": "SkyCUA lowers inference time by letting a fast policy predict clicks directly, while still keeping a short reasoning trace for harder steps.",
+   "summary": [
+    "A new paper introduces SkyCUA, a dual‑speed framework for computer‑use agents that act on screenshots. The system keeps a shared frozen vision‑language backbone but adds a fast policy that can predict a click in a single forward pass, avoiding the usual reasoning trace that slows execution.",
+    "The fast policy uses learned \"thinking slots\" and structured heads to generate actions quickly. It is trained by distilling the hidden state of a slower, more deliberative teacher model, so the fast policy can act without first producing a full rationale.",
+    "When a step is difficult, SkyCUA routes it to the frozen model, which creates a brief plan for the fast policy to follow on subsequent steps. This fast‑slow collaboration lets the system handle both simple and complex actions efficiently.",
+    "Experiments on desktop, web, and mobile‑web tasks show that SkyCUA consistently reduces response times on reactive tasks and real‑time games. It also outperforms the traditional reasoning‑first approach on most multi‑step benchmarks."
+   ],
+   "key_points": [
+    "Dual‑speed design: fast policy predicts clicks in one forward pass.",
+    "Distillation transfers the slow teacher's hidden state to the fast policy.",
+    "Fast‑slow collaboration handles difficult steps with the frozen model.",
+    "Reduces inference time across desktop, web, and mobile tasks.",
+    "Outperforms native reasoning on most multi‑step benchmarks."
+   ],
+   "why_it_matters": "Faster action prediction lets computer‑use agents respond in real time, improving usability in interactive applications such as games and productivity tools. It also shows a way to keep reasoning capabilities without sacrificing speed.",
+   "plain_english": "Imagine a robot that can click buttons on a screen. Instead of thinking out loud for every click, it learns shortcuts so it can act instantly, only thinking carefully when a step is hard. This makes the robot as quick as a person who knows the tricks.",
+   "terms": [
+    {
+     "term": "vision‑language model",
+     "definition": "An AI system that processes both images (like screenshots) and text to understand and act on visual information."
+    },
+    {
+     "term": "forward pass",
+     "definition": "A single run through a neural network that produces an output from given inputs."
+    },
+    {
+     "term": "distillation",
+     "definition": "A training technique where a smaller model learns to imitate the internal signals of a larger, slower model."
+    }
+   ],
+   "outlets": 1,
+   "sources": [
+    {
+     "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+     "url": "https://arxiv.org/abs/2612.48821",
+     "publisher": "arXiv",
+     "published": "2026-12-29T19:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-faa-secures-option-to-buy-up-to-10-stake-in-ai-startup-air-s",
+   "date": "2027-01-01",
+   "topic": "business",
+   "headline": "FAA secures option to buy up to 10% stake in AI startup Air Space Intelligence",
+   "highlight": "The FAA obtained a warrant that lets it purchase a ten‑percent equity stake in Air Space Intelligence, potentially costing up to $300 million.",
+   "summary": [
+    "The Federal Aviation Administration now holds a warrant that allows it to purchase, but does not require it to purchase, a ten‑percent share of Air Space Intelligence (ASI). The right costs taxpayers nothing up front, and the agency may decline if it judges the deal unsuitable.",
+    "ASI calls itself a developer of advanced AI that simulates the physical world. Its SMART system applies artificial intelligence to adjust flight routes instantly, aiming to cut airline delays. The firm already collaborates with United, Delta, Alaska Airlines and the FAA, and also provides command‑and‑control tools to the U.S. military and power‑grid operators.",
+    "Should the FAA decide to use the warrant, the price could be near $300 million, based on ASI’s most recent $325 million financing round that valued the company at $3 billion. Exercising the option would give the agency early access to SMART and the soon‑to‑launch FMDS (Flow Management Data and Services) platform, which is intended to replace older traffic‑management software.",
+    "The purchase would join a growing pattern of government equity stakes in tech firms. Some critics, like venture partner Maryanna Saenko, argue the government would be more helpful by buying products rather than taking ownership shares."
+   ],
+   "key_points": [
+    "FAA holds a warrant for up to a 10% equity stake in ASI.",
+    "ASI’s latest funding round valued it at $3 billion after a $325 million raise.",
+    "SMART uses AI to continuously re‑plan aircraft routes and lessen delays.",
+    "The potential purchase price is estimated around $300 million.",
+    "FAA would receive priority use of SMART and the upcoming FMDS system."
+   ],
+   "why_it_matters": "Early access to ASI’s AI tools could let the FAA manage congested airspace more safely and efficiently, while the equity stake shows a direct government investment in emerging AI technology.",
+   "plain_english": "The FAA got a special ticket that lets it buy a piece of a company that uses AI to keep planes moving smoothly. If they decide to buy, it could cost about $300 million, but they would then get the newest AI tools for planning flights. It’s like having a fast‑pass to the latest video‑game before anyone else.",
+   "terms": [
+    {
+     "term": "warrant",
+     "definition": "A legal right that lets the holder buy a set amount of stock at a later date, without obligating them to do so."
+    },
+    {
+     "term": "AI‑native",
+     "definition": "Software built from the ground up to use artificial‑intelligence methods, rather than adding AI later."
+    },
+    {
+     "term": "SMART platform",
+     "definition": "An AI system that continuously adjusts aircraft routes in real time to reduce delays and improve safety."
+    }
+   ],
+   "outlets": 1,
+   "sources": [
+    {
+     "title": "FAA secures option to buy potential 10% stake in AI startup Air Space Intelligence",
+     "url": "https://siliconangle.com/2026/12/31/the-faa-secures-the-option-to-buy-potential-10-stake-in-ai-startup-air-space-intelligence/",
+     "publisher": "SiliconANGLE",
+     "published": "2027-01-01T02:04:34.000Z"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-enterprises-find-gaps-between-sovereign-ai-promises-and-real",
+   "date": "2027-01-01",
+   "topic": "business",
+   "headline": "Enterprises find gaps between sovereign AI promises and real control",
+   "highlight": "Seven of eleven surveyed buyers have never tested key safeguards such as disconnecting AI infrastructure or revoking an agent’s access.",
+   "summary": [
+    "TheCUBE Research interviewed eleven enterprise buyers about sovereign AI – the idea that a company can keep its AI data and models within a chosen jurisdiction. Dave Vellante, co‑founder of TheCUBE, said most firms still rely on external providers for hardware, software and updates. The interviewees have not proven that they can cut off a provider, revoke an AI agent, or exit a contract when needed.",
+    "The researchers use a Five Pillars framework – Territorial, Legal, Technological, Operational and Financial – to assess control. They cite Era4 Ltd. in Britain, which owns its data centre and power but still depends on Nvidia chips from HP. The University of Utah shows how different workloads need different levels of sovereignty, from open air‑quality research to federally funded, sensitive projects.",
+    "Operational control is especially hard when AI agents make business decisions across many vendors. Govrin noted that no company has demonstrated a reliable cross‑vendor control plane because “shadow AI” spreads throughout organizations. He recommends testing real workloads, red‑team security, and verifying that agents can be revoked or endpoints disconnected.",
+    "Financially, only four of the eleven firms have piloted a dedicated sovereign AI offering, even though nine want inference to stay within regional borders. Govrin advises CFOs to look beyond token prices and calculate the full cost of switching providers if economics change."
+   ],
+   "key_points": [
+    "7 of 11 buyers have not tested disconnected infrastructure or revocation.",
+    "9 of 11 want AI inference inside sovereign or regional boundaries.",
+    "Only 4 of 11 have deployed a dedicated sovereign AI solution.",
+    "TheCUBE’s Five Pillars assess control across territorial, legal, technological, operational, and financial dimensions."
+   ],
+   "why_it_matters": "Without proven safeguards, companies risk vendor lock‑in, unexpected bills, and security breaches when AI agents act autonomously. Understanding and testing sovereignty controls can protect budgets and data privacy.",
+   "plain_english": "Think of sovereign AI like keeping your school projects on a computer you own instead of a shared one. Many businesses say they want that control, but most haven’t checked if they can actually shut down the shared computer or stop a program from doing something bad. Testing it now can stop surprise costs or data leaks later.",
+   "terms": [
+    {
+     "term": "sovereign AI",
+     "definition": "AI systems that run and store data within a specific country or region to meet legal and policy rules."
+    },
+    {
+     "term": "AI inference",
+     "definition": "The process where a trained AI model makes predictions or decisions on new data."
+    },
+    {
+     "term": "cross‑vendor control plane",
+     "definition": "A unified system that lets an organization manage and restrict AI actions across multiple third‑party services."
+    }
+   ],
+   "outlets": 1,
+   "sources": [
+    {
+     "title": "Sovereign AI faces a real-world test as enterprises confront gaps in control",
+     "url": "https://siliconangle.com/2026/12/31/sovereign-ai-enterprise-control-hpesovereignai/",
+     "publisher": "SiliconANGLE",
+     "published": "2026-12-31T19:33:27.000Z"
+    }
+   ]
+  }
+ ]
+}
